@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Éditeur · Claquette</title>
+<meta name="description" content="Déposez vos vidéos, découpez, ajoutez titre, générique et musique : Claquette monte votre film.">
+<meta name="theme-color" content="#0E1116">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></symbol>
+  <symbol id="i-start" viewBox="0 0 24 24"><path d="M6 5v14M18 5l-9 7 9 7z"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><path d="M12 3v18M5 8l4 4-4 4M19 8l-4 4 4 4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></symbol>
+  <symbol id="i-style" viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 9l-4.3 3.9L17 19l-5-3-5 3 1.3-6.1L4 9l5.8-.7z"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M4 7h16v10H4zM8 7v10M16 7v10"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9l4 6M21 9l-4 6"/></symbol>
+</svg>
+
+<div class="app" id="app" data-tab="media" data-rtab="clip">
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="Claquette, page d’accueil">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect y="10" width="28" height="16" rx="3" fill="var(--accent)"/><path d="M0 7.5 26.5 2l1.5 6.2L1.5 13.7z" fill="var(--text)"/><path d="M6 5.4l4 5.6M13 4l4 5.6M20 2.7l4 5.6" stroke="var(--bg)" stroke-width="2.6"/></svg>
+      <span>Claquette</span>
+    </a>
+    <label class="titlefield">
+      <span class="sr">Titre du film</span>
+      <input id="titleTop" type="text" maxlength="80" placeholder="Titre du film" autocomplete="off">
+    </label>
+    <span class="status" id="srv" role="status" data-s="wait"><i></i><b>Serveur…</b></span>
+    <span class="total" id="total" title="Durée estimée du film">0:00</span>
+    <button class="icon" id="themeBtn" type="button" aria-label="Changer de thème"><svg class="ic"><use href="#i-sun"/></svg></button>
+    <button class="btn primary" id="exportBtn" type="button">Exporter</button>
+  </header>
+
+  <section class="panel media" data-id="media" aria-label="Médias">
+    <div class="phead"><h2>Mes vidéos</h2><span class="count" id="count">0 / 12</span></div>
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Ajouter des vidéos">
+      <svg class="ic big"><use href="#i-plus"/></svg>
+      <strong>Ajouter des vidéos</strong>
+      <span>Touchez pour choisir, ou déposez-les ici</span>
+      <input id="file" type="file" accept="video/*,.mp4,.mov,.m4v,.webm,.mkv,.3gp" multiple hidden>
+    </div>
+    <ul class="medialist" id="medialist"></ul>
+  </section>
+
+  <main class="stage" id="stage">
+    <div class="fit" id="fit">
+      <div class="screen" id="screen" aria-label="Aperçu du film">
+        <div class="bgblur" id="bgblur"></div>
+        <video id="vid" playsinline preload="auto"></video>
+        <div class="bars" id="bars"></div>
+        <div class="card" id="card" hidden></div>
+        <div class="empty" id="empty"><svg class="ic big"><use href="#i-film"/></svg><p>Ajoutez une vidéo pour voir l’aperçu</p></div>
+      </div>
+    </div>
+    <div class="transport">
+      <button class="icon" id="toStart" type="button" aria-label="Revenir au début"><svg class="ic"><use href="#i-start"/></svg></button>
+      <button class="btn round" id="playBtn" type="button" aria-label="Lecture"><svg class="ic"><use href="#i-play"/></svg></button>
+      <span class="time"><b id="tNow">0:00</b><i>/</i><span id="tAll">0:00</span></span>
+      <button class="icon" id="muteBtn" type="button" aria-label="Couper le son" aria-pressed="false"><svg class="ic"><use href="#i-vol"/></svg></button>
+    </div>
+    <p class="note">Aperçu : sans transitions ni musique. Le film final les contient.</p>
+  </main>
+
+  <aside class="inspector" aria-label="Réglages">
+    <div class="itabs" role="tablist">
+      <button role="tab" data-go="clip" type="button">Clip</button>
+      <button role="tab" data-go="film" type="button">Film</button>
+      <button role="tab" data-go="style" type="button">Style</button>
+      <button role="tab" data-go="son" type="button">Son</button>
+    </div>
+
+    <section class="panel" data-id="clip">
+      <div class="noclip" id="noclip"><svg class="ic big"><use href="#i-clip"/></svg><p>Choisissez un clip dans la timeline pour le couper et le réorganiser.</p></div>
+      <div id="clipui" hidden>
+        <div class="phead"><h2 id="clipName">Clip</h2><span class="count" id="clipLen"></span></div>
+        <div class="trim" id="trim" aria-label="Zone conservée">
+          <div class="strip" id="trimStrip"></div>
+          <div class="shade l" id="shadeL"></div><div class="shade r" id="shadeR"></div>
+          <button class="handle l" id="hStart" type="button" role="slider" aria-label="Début du clip"></button>
+          <button class="handle r" id="hEnd" type="button" role="slider" aria-label="Fin du clip"></button>
+        </div>
+        <div class="two">
+          <label>Début (s)<input id="nStart" type="number" step="0.1" min="0" inputmode="decimal"></label>
+          <label>Fin (s)<input id="nEnd" type="number" step="0.1" min="0" inputmode="decimal"></label>
+        </div>
+        <div class="actions">
+          <button class="btn" id="splitBtn" type="button"><svg class="ic"><use href="#i-split"/></svg>Diviser ici</button>
+          <button class="btn" id="dupBtn" type="button"><svg class="ic"><use href="#i-copy"/></svg>Dupliquer</button>
+          <button class="btn" id="leftBtn" type="button"><svg class="ic"><use href="#i-left"/></svg>Reculer</button>
+          <button class="btn" id="rightBtn" type="button"><svg class="ic"><use href="#i-right"/></svg>Avancer</button>
+          <button class="btn danger wide" id="delBtn" type="button"><svg class="ic"><use href="#i-trash"/></svg>Supprimer le clip</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" data-id="film">
+      <div class="phead"><h2>Titre et générique</h2></div>
+      <label class="field">Titre du film<input id="titleIn" type="text" maxlength="80" placeholder="L’été de Kofi" autocomplete="off"></label>
+      <p class="hint">Sans titre, le film démarre directement sur la première vidéo.</p>
+      <label class="field">Réalisé par<input id="authorIn" type="text" maxlength="80" placeholder="Votre nom" autocomplete="name"></label>
+      <label class="field">Générique <small>(un nom par ligne)</small><textarea id="creditsIn" rows="5" placeholder="Kofi&#10;Aïcha&#10;Sèdjro"></textarea></label>
+    </section>
+
+    <section class="panel" data-id="style">
+      <div class="phead"><h2>Style du film</h2></div>
+      <div class="cards" id="styleCards" role="radiogroup" aria-label="Style"></div>
+      <div class="phead sub"><h2>Format</h2></div>
+      <div class="seg" id="formatSeg" role="radiogroup" aria-label="Format"></div>
+      <div class="phead sub"><h2>Qualité</h2></div>
+      <div class="seg" id="qualSeg" role="radiogroup" aria-label="Qualité"></div>
+      <div class="phead sub"><h2>Cadrage des vidéos</h2></div>
+      <div class="seg" id="frameSeg" role="radiogroup" aria-label="Cadrage"></div>
+      <p class="hint" id="frameHint"></p>
+      <label class="check" id="barsRow"><input type="checkbox" id="barsIn"><span>Bandes de cinéma</span></label>
+    </section>
+
+    <section class="panel" data-id="son">
+      <div class="phead"><h2>Musique</h2></div>
+      <div class="list" id="musicList" role="radiogroup" aria-label="Musique"></div>
+      <label class="check"><input type="checkbox" id="duckIn"><span>Baisser la musique quand on parle</span></label>
+      <p class="hint">Le son de vos vidéos est égalisé et le volume final réglé pour WhatsApp, YouTube et TikTok.</p>
+    </section>
+  </aside>
+
+  <section class="timeline" aria-label="Timeline">
+    <div class="tlbar">
+      <button class="btn small" id="tlSplit" type="button"><svg class="ic"><use href="#i-split"/></svg>Diviser</button>
+      <button class="btn small" id="tlDel" type="button"><svg class="ic"><use href="#i-trash"/></svg>Supprimer</button>
+      <span class="spacer"></span>
+      <label class="zoom"><span class="sr">Zoom</span><input id="zoom" type="range" min="0" max="100" value="0" aria-label="Zoom de la timeline"></label>
+    </div>
+    <div class="tlscroll" id="tlscroll">
+      <div class="tlinner" id="tlinner">
+        <div class="ruler" id="ruler"></div>
+        <div class="track" id="track"></div>
+        <div class="music" id="musicRow" hidden><svg class="ic"><use href="#i-music"/></svg><span id="musicLabel"></span></div>
+        <div class="playhead" id="playhead"><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabbar" aria-label="Sections">
+    <button data-go="media" type="button"><svg class="ic"><use href="#i-film"/></svg>Médias</button>
+    <button data-go="clip" type="button"><svg class="ic"><use href="#i-split"/></svg>Clip</button>
+    <button data-go="film" type="button"><svg class="ic"><use href="#i-type"/></svg>Film</button>
+    <button data-go="style" type="button"><svg class="ic"><use href="#i-style"/></svg>Style</button>
+    <button data-go="son" type="button"><svg class="ic"><use href="#i-music"/></svg>Son</button>
+  </nav>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dhead"><h2 id="dlgTitle">Exporter le film</h2><button class="icon" id="dlgX" type="button" aria-label="Fermer"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="dbody" id="dbody"></div>
+</dialog>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

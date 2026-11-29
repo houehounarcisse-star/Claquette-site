@@ -3,182 +3,174 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Claquette · Montez vos vidéos comme un film</title>
-<meta name="description" content="Déposez vos vidéos, découpez, ajoutez titre, générique et musique : Claquette monte votre film.">
+<title>Claquette · Vos vidéos, montées comme un vrai film</title>
+<meta name="description" content="Déposez vos vidéos, coupez, choisissez un style, ajoutez titre, générique et musique. Claquette monte votre film, sans IA qui invente vos images.">
 <meta name="theme-color" content="#0E1116">
+<meta property="og:title" content="Claquette · Vos vidéos, montées comme un vrai film">
+<meta property="og:description" content="Montez les vidéos tournées avec vos amis en un vrai film, avec titre, générique et musique.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></symbol>
-  <symbol id="i-start" viewBox="0 0 24 24"><path d="M6 5v14M18 5l-9 7 9 7z"/></symbol>
-  <symbol id="i-split" viewBox="0 0 24 24"><path d="M12 3v18M5 8l4 4-4 4M19 8l-4 4 4 4"/></symbol>
-  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
-  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
-  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
   <symbol id="i-film" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4"/></symbol>
-  <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></symbol>
-  <symbol id="i-style" viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 9l-4.3 3.9L17 19l-5-3-5 3 1.3-6.1L4 9l5.8-.7z"/></symbol>
-  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
-  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M4 7h16v10H4zM8 7v10M16 7v10"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol>
-  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6"/></symbol>
-  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9l4 6M21 9l-4 6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 11V6.5a1.5 1.5 0 0 1 3 0V11M11 10V5a1.5 1.5 0 0 1 3 0v5.5M14 10.5V7a1.5 1.5 0 0 1 3 0v6c0 4-2 7-6 7-3 0-4.5-1.5-6-4l-1.3-2.4a1.4 1.4 0 0 1 2.3-1.5L8 14"/></symbol>
 </svg>
 
-<div class="app" id="app" data-tab="media" data-rtab="clip">
-
-  <header class="top">
+<header class="nav">
+  <div class="wrap">
     <a class="brand" href="./" aria-label="Claquette, accueil">
-      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect y="10" width="28" height="16" rx="3" fill="var(--accent)"/><path d="M0 7.5 26.5 2l1.5 6.2L1.5 13.7z" fill="var(--text)"/><path d="M6 5.4l4 5.6M13 4l4 5.6M20 2.7l4 5.6" stroke="var(--bg)" stroke-width="2.6"/></svg>
-      <span>Claquette</span>
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect y="10" width="28" height="16" rx="3" fill="var(--accent)"/><path d="M0 7.5 26.5 2l1.5 6.2L1.5 13.7z" fill="var(--text)"/><path d="M6 5.4l4 5.6M13 4l4 5.6M20 2.7l4 5.6" stroke="var(--bg)" stroke-width="2.6"/></svg>
+      Claquette
     </a>
-    <label class="titlefield">
-      <span class="sr">Titre du film</span>
-      <input id="titleTop" type="text" maxlength="80" placeholder="Titre du film" autocomplete="off">
-    </label>
-    <span class="status" id="srv" role="status" data-s="wait"><i></i><b>Serveur…</b></span>
-    <span class="total" id="total" title="Durée estimée du film">0:00</span>
-    <button class="icon" id="themeBtn" type="button" aria-label="Changer de thème"><svg class="ic"><use href="#i-sun"/></svg></button>
-    <button class="btn primary" id="exportBtn" type="button">Exporter</button>
-  </header>
+    <ul>
+      <li><a href="#fonctions">Fonctionnalités</a></li>
+      <li><a href="#etapes">Comment ça marche</a></li>
+      <li><a href="#styles">Styles</a></li>
+      <li><a href="#questions">Questions</a></li>
+    </ul>
+    <a class="btn primary small" href="editeur.html">Créer mon film</a>
+  </div>
+</header>
 
-  <section class="panel media" data-id="media" aria-label="Médias">
-    <div class="phead"><h2>Mes vidéos</h2><span class="count" id="count">0 / 12</span></div>
-    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Ajouter des vidéos">
-      <svg class="ic big"><use href="#i-plus"/></svg>
-      <strong>Ajouter des vidéos</strong>
-      <span>Touchez pour choisir, ou déposez-les ici</span>
-      <input id="file" type="file" accept="video/*,.mp4,.mov,.m4v,.webm,.mkv,.3gp" multiple hidden>
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <h1 id="h1">Vos vidéos, montées comme un vrai film.</h1>
+      <p class="lead">Déposez les vidéos tournées avec vos amis. Coupez, choisissez un style, ajoutez un titre et un générique : Claquette assemble le film, sans IA qui invente vos images.</p>
+      <div class="cta">
+        <a class="btn primary" href="editeur.html">Créer mon film</a>
+        <a class="btn" href="#etapes">Voir comment ça marche</a>
+      </div>
+      <p class="fine">Accès sur invitation pendant la phase de test. Marche sur téléphone et sur ordinateur.</p>
     </div>
-    <ul class="medialist" id="medialist"></ul>
-  </section>
 
-  <main class="stage" id="stage">
-    <div class="fit" id="fit">
-      <div class="screen" id="screen" aria-label="Aperçu du film">
-        <div class="bgblur" id="bgblur"></div>
-        <video id="vid" playsinline preload="auto"></video>
-        <div class="bars" id="bars"></div>
-        <div class="card" id="card" hidden></div>
-        <div class="empty" id="empty"><svg class="ic big"><use href="#i-film"/></svg><p>Ajoutez une vidéo pour voir l’aperçu</p></div>
+    <div class="mock" role="img" aria-label="Aperçu de l’éditeur : vos vidéos à gauche, l’aperçu du film au centre, les réglages à droite et la timeline en bas.">
+      <div class="bar"><b>Claquette</b><span class="name">L’été de Kofi</span><span class="go">Exporter</span></div>
+      <div class="body">
+        <div class="side"><i class="f1"></i><i class="f2"></i><i class="f3"></i></div>
+        <div class="view"><div class="phone"><div><strong>L’été de Kofi</strong><u></u><small>Un film de Kofi</small></div></div></div>
+        <div class="insp"><span>Comédie</span><span class="on">Souvenir</span><span>Drame</span><span>Clip</span></div>
+      </div>
+      <div class="tl">
+        <div class="blocks">
+          <i class="stripe" style="width:44px">Titre</i><i class="f1" style="flex:3"></i><i class="f2 sel" style="flex:2"></i><i class="f4" style="flex:3"></i><i class="f3" style="flex:2"></i><i class="stripe" style="width:64px">Générique</i>
+        </div>
+        <div class="music">Musique douce · baisse sous les voix</div>
+        <span class="ph"></span>
       </div>
     </div>
-    <div class="transport">
-      <button class="icon" id="toStart" type="button" aria-label="Revenir au début"><svg class="ic"><use href="#i-start"/></svg></button>
-      <button class="btn round" id="playBtn" type="button" aria-label="Lecture"><svg class="ic"><use href="#i-play"/></svg></button>
-      <span class="time"><b id="tNow">0:00</b><i>/</i><span id="tAll">0:00</span></span>
-      <button class="icon" id="muteBtn" type="button" aria-label="Couper le son" aria-pressed="false"><svg class="ic"><use href="#i-vol"/></svg></button>
-    </div>
-    <p class="note">Aperçu : sans transitions ni musique. Le film final les contient.</p>
-  </main>
+  </div>
+</section>
 
-  <aside class="inspector" aria-label="Réglages">
-    <div class="itabs" role="tablist">
-      <button role="tab" data-go="clip" type="button">Clip</button>
-      <button role="tab" data-go="film" type="button">Film</button>
-      <button role="tab" data-go="style" type="button">Style</button>
-      <button role="tab" data-go="son" type="button">Son</button>
-    </div>
-
-    <section class="panel" data-id="clip">
-      <div class="noclip" id="noclip"><svg class="ic big"><use href="#i-clip"/></svg><p>Choisissez un clip dans la timeline pour le couper et le réorganiser.</p></div>
-      <div id="clipui" hidden>
-        <div class="phead"><h2 id="clipName">Clip</h2><span class="count" id="clipLen"></span></div>
-        <div class="trim" id="trim" aria-label="Zone conservée">
-          <div class="strip" id="trimStrip"></div>
-          <div class="shade l" id="shadeL"></div><div class="shade r" id="shadeR"></div>
-          <button class="handle l" id="hStart" type="button" role="slider" aria-label="Début du clip"></button>
-          <button class="handle r" id="hEnd" type="button" role="slider" aria-label="Fin du clip"></button>
-        </div>
-        <div class="two">
-          <label>Début (s)<input id="nStart" type="number" step="0.1" min="0" inputmode="decimal"></label>
-          <label>Fin (s)<input id="nEnd" type="number" step="0.1" min="0" inputmode="decimal"></label>
-        </div>
-        <div class="actions">
-          <button class="btn" id="splitBtn" type="button"><svg class="ic"><use href="#i-split"/></svg>Diviser ici</button>
-          <button class="btn" id="dupBtn" type="button"><svg class="ic"><use href="#i-copy"/></svg>Dupliquer</button>
-          <button class="btn" id="leftBtn" type="button"><svg class="ic"><use href="#i-left"/></svg>Reculer</button>
-          <button class="btn" id="rightBtn" type="button"><svg class="ic"><use href="#i-right"/></svg>Avancer</button>
-          <button class="btn danger wide" id="delBtn" type="button"><svg class="ic"><use href="#i-trash"/></svg>Supprimer le clip</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel" data-id="film">
-      <div class="phead"><h2>Titre et générique</h2></div>
-      <label class="field">Titre du film<input id="titleIn" type="text" maxlength="80" placeholder="L’été de Kofi" autocomplete="off"></label>
-      <p class="hint">Sans titre, le film démarre directement sur la première vidéo.</p>
-      <label class="field">Réalisé par<input id="authorIn" type="text" maxlength="80" placeholder="Votre nom" autocomplete="name"></label>
-      <label class="field">Générique <small>(un nom par ligne)</small><textarea id="creditsIn" rows="5" placeholder="Kofi&#10;Aïcha&#10;Sèdjro"></textarea></label>
-    </section>
-
-    <section class="panel" data-id="style">
-      <div class="phead"><h2>Style du film</h2></div>
-      <div class="cards" id="styleCards" role="radiogroup" aria-label="Style"></div>
-      <div class="phead sub"><h2>Format</h2></div>
-      <div class="seg" id="formatSeg" role="radiogroup" aria-label="Format"></div>
-      <div class="phead sub"><h2>Qualité</h2></div>
-      <div class="seg" id="qualSeg" role="radiogroup" aria-label="Qualité"></div>
-      <div class="phead sub"><h2>Cadrage des vidéos</h2></div>
-      <div class="seg" id="frameSeg" role="radiogroup" aria-label="Cadrage"></div>
-      <p class="hint" id="frameHint"></p>
-      <label class="check" id="barsRow"><input type="checkbox" id="barsIn"><span>Bandes de cinéma</span></label>
-    </section>
-
-    <section class="panel" data-id="son">
-      <div class="phead"><h2>Musique</h2></div>
-      <div class="list" id="musicList" role="radiogroup" aria-label="Musique"></div>
-      <label class="check"><input type="checkbox" id="duckIn"><span>Baisser la musique quand on parle</span></label>
-      <p class="hint">Le son de vos vidéos est égalisé et le volume final réglé pour WhatsApp, YouTube et TikTok.</p>
-    </section>
-  </aside>
-
-  <section class="timeline" aria-label="Timeline">
-    <div class="tlbar">
-      <button class="btn small" id="tlSplit" type="button"><svg class="ic"><use href="#i-split"/></svg>Diviser</button>
-      <button class="btn small" id="tlDel" type="button"><svg class="ic"><use href="#i-trash"/></svg>Supprimer</button>
-      <span class="spacer"></span>
-      <label class="zoom"><span class="sr">Zoom</span><input id="zoom" type="range" min="0" max="100" value="0" aria-label="Zoom de la timeline"></label>
-    </div>
-    <div class="tlscroll" id="tlscroll">
-      <div class="tlinner" id="tlinner">
-        <div class="ruler" id="ruler"></div>
-        <div class="track" id="track"></div>
-        <div class="music" id="musicRow" hidden><svg class="ic"><use href="#i-music"/></svg><span id="musicLabel"></span></div>
-        <div class="playhead" id="playhead"><i></i></div>
-      </div>
-    </div>
-  </section>
-
-  <nav class="tabbar" aria-label="Sections">
-    <button data-go="media" type="button"><svg class="ic"><use href="#i-film"/></svg>Médias</button>
-    <button data-go="clip" type="button"><svg class="ic"><use href="#i-split"/></svg>Clip</button>
-    <button data-go="film" type="button"><svg class="ic"><use href="#i-type"/></svg>Film</button>
-    <button data-go="style" type="button"><svg class="ic"><use href="#i-style"/></svg>Style</button>
-    <button data-go="son" type="button"><svg class="ic"><use href="#i-music"/></svg>Son</button>
-  </nav>
+<div class="promises">
+  <div class="wrap">
+    <ul>
+      <li><svg class="ic"><use href="#i-film"/></svg><div><b>Vos images, pas celles d’une IA</b><span>Claquette ne génère aucune vidéo. Elle monte les vôtres.</span></div></li>
+      <li><svg class="ic"><use href="#i-lock"/></svg><div><b>Vos vidéos ne restent pas</b><span>Elles sont effacées du serveur dès que le montage est terminé.</span></div></li>
+      <li><svg class="ic"><use href="#i-clock"/></svg><div><b>24 heures pour télécharger</b><span>Le film terminé reste disponible un jour, puis disparaît.</span></div></li>
+    </ul>
+  </div>
 </div>
 
-<dialog id="dlg" aria-labelledby="dlgTitle">
-  <div class="dhead"><h2 id="dlgTitle">Exporter le film</h2><button class="icon" id="dlgX" type="button" aria-label="Fermer"><svg class="ic"><use href="#i-x"/></svg></button></div>
-  <div class="dbody" id="dbody"></div>
-</dialog>
+<section id="fonctions" aria-labelledby="h-fonctions">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="h-fonctions">Tout ce qu’il faut pour finir un film, rien de plus.</h2><p>Un éditeur simple, à la manière des applications de montage que vous connaissez, et un serveur qui fait le travail lourd.</p></div>
+    <div class="bento">
+      <article class="tile t-cut">
+        <h3>Coupez, divisez, réorganisez</h3>
+        <p>Chaque clip s’affiche en images sur la timeline. Tirez les poignées pour garder le meilleur moment, divisez un clip en deux à l’endroit voulu, changez l’ordre.</p>
+        <div class="art art-tl" aria-hidden="true"><i class="f1" style="flex:3"></i><i class="f4 sel" style="flex:2"></i><i class="f3" style="flex:3"></i><i class="f2" style="flex:2"></i><span class="cut"></span></div>
+      </article>
+      <article class="tile t-style">
+        <h3>Quatre styles</h3>
+        <p>Chaque style règle les couleurs et la transition entre les plans.</p>
+        <div class="art art-chips" aria-hidden="true"><i style="background:#14110A;--c:#F2B705"></i><i style="background:#0B1220;--c:#B9C6D8"></i><i style="background:#1A120B;--c:#E3B07A"></i><i style="background:#0A0A0F;--c:#FF4D6D"></i></div>
+      </article>
+      <article class="tile t-title">
+        <h3>Titre et générique</h3>
+        <p>Écrivez le titre et les noms. Claquette crée la carte de titre et le générique qui défile.</p>
+        <div class="art art-card" aria-hidden="true"><div>L’été de Kofi<br><small>Un film de Kofi</small></div></div>
+      </article>
+      <article class="tile t-sound">
+        <h3>Un son propre</h3>
+        <p>Le volume de chaque clip est égalisé et le film final réglé pour WhatsApp, YouTube et TikTok. La musique baisse quand on parle.</p>
+        <div class="art art-wave" aria-hidden="true">
+          <i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:80%"></i><i style="--h:45%"></i><i style="--h:95%"></i><i style="--h:60%"></i><i style="--h:35%"></i><i style="--h:70%"></i><i style="--h:90%"></i><i style="--h:50%"></i><i style="--h:25%"></i><i style="--h:65%"></i><i style="--h:85%"></i><i style="--h:40%"></i><i style="--h:55%"></i><i style="--h:30%"></i>
+        </div>
+      </article>
+      <article class="tile t-phone">
+        <h3>Téléphone ou ordinateur</h3>
+        <p>Choisissez le format du film : vertical, horizontal ou carré. L’éditeur s’adapte à votre écran.</p>
+        <div class="art art-phone" aria-hidden="true"><i class="p"></i><i class="l"></i><i style="width:58px;height:58px"></i></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<section id="etapes" class="steps-sec" aria-labelledby="h-etapes" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="h-etapes">Du téléphone au film terminé en trois étapes.</h2></div>
+    <ol class="steps">
+      <li><h3>Déposez vos vidéos</h3><p>Choisissez jusqu’à douze vidéos depuis votre téléphone ou votre ordinateur. Elles restent chez vous jusqu’à l’export.</p></li>
+      <li><h3>Coupez et réglez</h3><p>Gardez les bons moments, choisissez un style, un format, une musique, écrivez le titre et le générique. L’aperçu se met à jour.</p></li>
+      <li><h3>Exportez et partagez</h3><p>Le serveur monte le film en MP4. Vous le regardez, puis vous le téléchargez pour l’envoyer à vos amis.</p></li>
+    </ol>
+  </div>
+</section>
 
-<script src="config.js"></script>
-<script src="core.js"></script>
-<script src="app.js"></script>
+<section id="styles" class="styles-sec" aria-labelledby="h-styles">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="h-styles">Un style pour chaque histoire.</h2><p>Un style change les couleurs, les cartes de titre et la façon dont un plan en remplace un autre.</p></div>
+    <div class="styles">
+      <article class="style"><div class="slate" style="background:#14110A"><div><b>La finale du quartier</b><u style="background:#F2B705"></u></div></div><div class="info"><h3>Comédie</h3><p>Rythme vif, coupes nettes, couleurs éclatantes.</p><small>Transition : glissement</small></div></article>
+      <article class="style"><div class="slate" style="background:#0B1220"><div><b>La dernière nuit</b><u style="background:#B9C6D8"></u></div></div><div class="info"><h3>Drame</h3><p>Fondus lents, tons froids, ambiance de cinéma.</p><small>Transition : fondu</small></div></article>
+      <article class="style"><div class="slate" style="background:#1A120B"><div><b>L’été de Kofi</b><u style="background:#E3B07A"></u></div></div><div class="info"><h3>Souvenir</h3><p>Fondus doux et tons chauds, comme un film de famille.</p><small>Transition : fondu enchaîné</small></div></article>
+      <article class="style"><div class="slate" style="background:#0A0A0F"><div><b>Nuit blanche</b><u style="background:#FF4D6D"></u></div></div><div class="info"><h3>Clip</h3><p>Enchaînements rapides avec zoom, pour la musique.</p><small>Transition : zoom</small></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="questions" aria-labelledby="h-faq">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="h-faq">Questions fréquentes</h2></div>
+    <div class="faq">
+      <details><summary>Mes vidéos sont-elles gardées ?</summary><p>Non. Elles sont envoyées au serveur pour le montage, puis effacées dès qu’il est terminé. Le film fini reste 24 heures pour que vous puissiez le télécharger, puis il est supprimé.</p></details>
+      <details><summary>Quels formats de vidéo sont acceptés ?</summary><p>Les vidéos MP4 (H.264) fonctionnent partout. Certaines vidéos HEVC d’iPhone peuvent ne pas s’ouvrir dans le navigateur d’un ordinateur Windows : dans ce cas, utilisez votre téléphone. Vous pouvez envoyer jusqu’à douze clips.</p></details>
+      <details><summary>Combien de temps dure un montage ?</summary><p>Cela dépend de la longueur du film et de la charge du serveur. Pendant la phase de test, le serveur peut aussi mettre une minute à se réveiller au premier envoi. L’éditeur affiche l’étape en cours et vous pouvez annuler à tout moment.</p></details>
+      <details><summary>Faut-il créer un compte ?</summary><p>Non. Pendant la phase de test, l’accès se fait avec un mot de passe que l’on vous donne.</p></details>
+      <details><summary>Claquette utilise-t-elle l’intelligence artificielle ?</summary><p>Non, pas pour créer des images ou des vidéos. Le film est composé uniquement de vos vidéos, assemblées avec des règles fixes : coupes, transitions, titre, générique et réglage du son.</p></details>
+      <details><summary>Où puis-je partager le film ?</summary><p>Vous obtenez un fichier MP4 que vous envoyez sur WhatsApp, publiez sur YouTube ou TikTok, ou gardez sur votre téléphone.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="final">
+  <div class="wrap">
+    <div class="box">
+      <div><h2>Vos vidéos méritent un générique.</h2><p>Ouvrez l’éditeur, ajoutez vos vidéos et lancez le montage.</p></div>
+      <a class="btn" href="editeur.html">Créer mon film</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true"><rect y="10" width="28" height="16" rx="3" fill="var(--accent)"/><path d="M0 7.5 26.5 2l1.5 6.2L1.5 13.7z" fill="var(--text)"/><path d="M6 5.4l4 5.6M13 4l4 5.6M20 2.7l4 5.6" stroke="var(--bg)" stroke-width="2.6"/></svg>
+      Claquette
+    </a>
+    <span>Accès sur invitation pendant la phase de test.</span>
+    <nav aria-label="Pied de page"><a href="#fonctions">Fonctionnalités</a><a href="#etapes">Comment ça marche</a><a href="#styles">Styles</a><a href="#questions">Questions</a><a href="editeur.html">Éditeur</a></nav>
+  </div>
+</footer>
 </body>
 </html>

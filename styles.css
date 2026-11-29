@@ -1,20 +1,4 @@
 /* Claquette : voir DESIGN.md pour les choix. Tout passe par des variables. */
-:root{
-  --bg:#0E1116;--panel:#161A21;--surface:#1D222B;--line:#2A303A;
-  --text:#EDEFF3;--muted:#9AA3B2;--accent:#FFC933;--on-accent:#17130A;--accent-text:#FFC933;
-  --rec:#F0505A;--ok:#3DBE8B;--shadow:0 12px 40px rgba(0,0,0,.5);
-  --r-s:6px;--r-m:8px;--r-l:12px;
-  --font-ui:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --font-display:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;
-  color-scheme:dark;
-}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
-  --bg:#EDEEF1;--panel:#FFFFFF;--surface:#F4F5F7;--line:#D9DCE2;
-  --text:#14171C;--muted:#5B6472;--accent-text:#7A5A00;--rec:#C93440;--ok:#17805A;--shadow:0 12px 40px rgba(20,23,28,.18);color-scheme:light}}
-:root[data-theme="light"]{
-  --bg:#EDEEF1;--panel:#FFFFFF;--surface:#F4F5F7;--line:#D9DCE2;
-  --text:#14171C;--muted:#5B6472;--accent-text:#7A5A00;--rec:#C93440;--ok:#17805A;--shadow:0 12px 40px rgba(20,23,28,.18);color-scheme:light}
-
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}

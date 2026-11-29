@@ -6,8 +6,11 @@ Site statique : aucun serveur à installer, aucune étape de compilation. Il env
 ## Fichiers (tous à la racine)
 | Fichier | Rôle |
 |---|---|
-| `index.html` | page de l'éditeur |
-| `styles.css` | styles (voir `DESIGN.md`) |
+| `index.html` | **page d'accueil** (présentation, styles, questions) |
+| `editeur.html` | l'éditeur de films |
+| `tokens.css` | couleurs, formes, polices (communs aux deux pages) |
+| `site.css` | styles de la page d'accueil |
+| `styles.css` | styles de l'éditeur (voir `DESIGN.md`) |
 | `app.js` | l'éditeur : médias, aperçu, timeline, export |
 | `core.js` | règles de durée, **identiques à celles du serveur** (la durée affichée = la durée du film) |
 | `config.js` | **adresse du serveur de montage** : à modifier si elle change |
@@ -19,7 +22,8 @@ Site statique : aucun serveur à installer, aucune étape de compilation. Il env
 3. Quand le site est en ligne, copiez son adresse (par exemple `https://claquette-site.onrender.com`).
 4. Sur le **service du serveur** (`claquette-films`), onglet **Environment**, ajoutez `ORIGINES` avec cette adresse
    (ou `*` pour accepter toutes les adresses). Sans cela, le navigateur bloque la communication entre le site et le serveur.
-5. Ouvrez le site : le voyant en haut doit passer à « Serveur prêt » (la première fois, le serveur gratuit peut mettre une minute).
+5. Hébergeurs possibles : Render (Static Site), Netlify, Cloudflare Pages, Vercel ou GitHub Pages. Le choix n'a pas d'importance, seule l'adresse compte pour `ORIGINES`.
+6. Ouvrez le site : le voyant en haut doit passer à « Serveur prêt » (la première fois, le serveur gratuit peut mettre une minute).
 
 ## Utilisation
 Ajouter des vidéos, cliquer un clip pour le couper (poignées jaunes), **Diviser** à l'endroit de la tête de lecture, réorganiser
